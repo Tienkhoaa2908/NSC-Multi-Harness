@@ -16,6 +16,13 @@ const revisionForBuild = async () => {
   return cloudRuntimeRevision(payload);
 };
 
+// Wallet exports often omit the 0x prefix or keep surrounding whitespace/quotes.
+// Normalize only a well-formed 32-byte hex key; anything else passes through unchanged.
+export function normalizePrivateKey(value: string | undefined) {
+  const trimmed = (value || '').trim().replace(/^['"]|['"]$/g, '');
+  return /^[\da-f]{64}$/i.test(trimmed) ? `0x${trimmed}` : trimmed;
+}
+
 // One normalized source drives both the fingerprint and the actual child process.
 // Explicit empty values clear optional settings inherited from a sandbox environment.
 export function cloudRuntimeEnvironment(env: NodeJS.ProcessEnv = process.env) {
@@ -35,7 +42,7 @@ export function cloudRuntimeEnvironment(env: NodeJS.ProcessEnv = process.env) {
     KIVUNO_FUJI_PAYMENT_CONTRACT: env.KIVUNO_FUJI_PAYMENT_CONTRACT || '',
     KIVUNO_FUJI_SPONSORED_CONTRACT: env.KIVUNO_FUJI_SPONSORED_CONTRACT || '',
     KIVUNO_BILLING_MODE: env.KIVUNO_BILLING_MODE || '',
-    KIVUNO_FUJI_RECEIPT_KEY: env.KIVUNO_FUJI_RECEIPT_KEY || '',
+    KIVUNO_FUJI_RECEIPT_KEY: normalizePrivateKey(env.KIVUNO_FUJI_RECEIPT_KEY),
     KIVUNO_FUJI_USDC_ADDRESS: fuji ? env.KIVUNO_FUJI_USDC_ADDRESS || '' : '',
     KIVUNO_FUJI_TREASURY_ADDRESS: fuji ? env.KIVUNO_FUJI_TREASURY_ADDRESS || '' : '',
     KIVUNO_FUJI_RPC_URL: fuji ? env.KIVUNO_FUJI_RPC_URL || '' : '',

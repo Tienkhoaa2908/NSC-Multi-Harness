@@ -5,6 +5,7 @@ import {
   cloudRuntimeEnvironment,
   cloudRuntimeRevision,
   coordinatorSetting,
+  normalizePrivateKey,
   prepareCloudUpgrade,
 } from '../cloud/runner.ts';
 
@@ -162,5 +163,24 @@ test('serialized environment reader uses the validated current coordinator secre
         },
       ),
     /Unrecognized coordinator/,
+  );
+});
+
+test('sponsor keys are normalized to 0x-prefixed hex without changing other values', () => {
+  const hex = 'ab'.repeat(32);
+  assert.equal(normalizePrivateKey(hex), `0x${hex}`);
+  assert.equal(
+    normalizePrivateKey(`  0x${hex}
+`),
+    `0x${hex}`,
+  );
+  assert.equal(normalizePrivateKey(`"${hex}"`), `0x${hex}`);
+  assert.equal(normalizePrivateKey(''), '');
+  assert.equal(normalizePrivateKey(undefined), '');
+  assert.equal(normalizePrivateKey('not-a-key'), 'not-a-key');
+  assert.equal(
+    cloudRuntimeEnvironment({ ...environment, KIVUNO_FUJI_RECEIPT_KEY: hex })
+      .KIVUNO_FUJI_RECEIPT_KEY,
+    `0x${hex}`,
   );
 });
