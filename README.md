@@ -10,6 +10,8 @@
 
 Kivuno is a NoSleepClub team project. I was a core contributor, and this README describes the product and my part in it.
 
+[Website and downloads](https://nsc-multi-harness.vercel.app) · [Desktop releases](https://github.com/Tienkhoaa2908/NSC-Multi-Harness/releases)
+
 When a team builds software with several AI assistants, requests get passed between separate sessions, progress has to be collected by hand, and changes collide. Kivuno puts everything in one workspace attached to a Git project: discussion, planning, task assignment and review. Independent tasks run in parallel in their own Git worktrees, and a person approves each result before it is merged.
 
 [![Electron](https://img.shields.io/badge/Desktop-Electron-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
