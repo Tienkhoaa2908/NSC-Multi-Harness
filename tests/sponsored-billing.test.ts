@@ -21,6 +21,68 @@ import {
 import { Store, DomainError } from '../server/store.ts';
 import { registerBillingRoutes, effectiveTier } from '../server/billing.ts';
 
+test('invalid sponsor keys disable billing without taking down other routes or exposing secrets', async (t) => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'kivuno-invalid-sponsor-'));
+  const before = { ...process.env };
+  const names = [
+    'KIVUNO_BILLING_MODE',
+    'KIVUNO_FUJI_RECEIPT_KEY',
+    'KIVUNO_FUJI_SPONSORED_CONTRACT',
+    'KIVUNO_FUJI_PAYMENT_CONTRACT',
+    'KIVUNO_FUJI_USDC_ADDRESS',
+    'KIVUNO_FUJI_TREASURY_ADDRESS',
+  ];
+  for (const name of names) delete process.env[name];
+  process.env.KIVUNO_BILLING_MODE = 'sponsored-demo';
+  t.after(async () => {
+    for (const name of names) {
+      if (before[name] === undefined) delete process.env[name];
+      else process.env[name] = before[name];
+    }
+    await rm(directory, { recursive: true, force: true, maxRetries: 5 });
+  });
+  // Valid hex length alone does not guarantee a valid secp256k1 scalar.
+  for (const key of ['encrypted-wallet-export', '0x' + '0'.repeat(64), '0x' + 'f'.repeat(64), '']) {
+    process.env.KIVUNO_FUJI_RECEIPT_KEY = key;
+    const store = new Store(path.join(directory, 'test.db'));
+    const app = Fastify();
+    let authenticated = true;
+    app.setErrorHandler((error, _request, reply) =>
+      reply
+        .code(error instanceof DomainError ? error.status : 500)
+        .send({ error: error instanceof Error ? error.message : 'Request failed' }),
+    );
+    try {
+      registerBillingRoutes(app, store, async () =>
+        authenticated ? { id: 'owner', name: 'Owner', email: 'owner@example.test' } : null,
+      );
+      app.get('/unrelated', async () => ({ ok: true }));
+      assert.equal((await app.inject('/unrelated')).statusCode, 200);
+      const config = await app.inject('/api/billing/demo/config');
+      assert.equal(config.statusCode, 200);
+      assert.equal(config.json().available, false);
+      assert.equal(config.json().sponsor, null);
+      assert.equal(
+        config.json().readinessError,
+        key ? 'SPONSOR_KEY_INVALID' : 'SPONSOR_KEY_MISSING',
+      );
+      if (key) assert.ok(!config.body.includes(key));
+      const order = await app.inject({
+        method: 'POST',
+        url: '/api/billing/demo/order',
+        payload: { plan: 'plus' },
+      });
+      assert.equal(order.statusCode, 503);
+      if (key) assert.ok(!order.body.includes(key));
+      authenticated = false;
+      assert.equal((await app.inject('/api/billing/demo/config')).statusCode, 401);
+    } finally {
+      await app.close();
+      store.close();
+    }
+  }
+});
+
 test('sponsored receipts survive restart, deduplicate confirmations and only grant after mining', async (t) => {
   const directory = await mkdtemp(path.join(os.tmpdir(), 'kivuno-sponsored-'));
   const child = spawn(

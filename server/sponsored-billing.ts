@@ -73,7 +73,19 @@ export function registerSponsoredBilling(
   request.timeout = 10_000;
   const provider = new JsonRpcProvider(request, CHAIN, { staticNetwork: true, cacheTimeout: -1 });
   const key = process.env.KIVUNO_FUJI_RECEIPT_KEY;
-  const signer = key ? new Wallet(key, provider) : null;
+  let signer: Wallet | null = null;
+  let signerError: 'SPONSOR_KEY_MISSING' | 'SPONSOR_KEY_INVALID' | null = key
+    ? null
+    : 'SPONSOR_KEY_MISSING';
+  if (key) {
+    try {
+      signer = new Wallet(key, provider);
+    } catch {
+      // Billing configuration must not prevent accounts and workspaces from starting.
+      // Never log the key or the provider's error object, which may include its input.
+      signerError = 'SPONSOR_KEY_INVALID';
+    }
+  }
   const token = process.env.KIVUNO_FUJI_USDC_ADDRESS
     ? getAddress(process.env.KIVUNO_FUJI_USDC_ADDRESS)
     : null;
@@ -155,6 +167,7 @@ export function registerSponsoredBilling(
     await userFor(req);
     return {
       available: await ready(),
+      readinessError: signerError,
       sponsor: signer?.address || null,
       actualUsdc: 0,
       chainId: CHAIN,
@@ -166,6 +179,8 @@ export function registerSponsoredBilling(
   });
   app.post('/api/billing/demo/order', async (req) => {
     const user = await userFor(req);
+    if (!signer)
+      throw new DomainError('Project billing wallet is unavailable. Contact the operator.', 503);
     const { plan } = z
       .object({ plan: z.enum(['plus', 'max']) })
       .strict()

@@ -8,6 +8,7 @@ await create({ gzip: true, file: '.cloud/runner.tar.gz', portable: true }, [
   'server',
   'shared',
   'scripts/check-runtime.mjs',
+  'scripts/kivuno-sponsored-deploy.ts',
   'package.json',
   'package-lock.json',
 ]);
