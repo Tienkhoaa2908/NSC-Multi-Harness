@@ -1000,11 +1000,12 @@ try {
     connectorPage.getByRole('heading', { name: 'Connect Kivuno to Claude' }),
   ).toBeVisible();
   await expect(connectorPage.getByRole('heading', { name: 'Share one project' })).toBeVisible();
-  await expect(
-    connectorPage.getByRole('link', { name: 'Open your connectors' }),
-  ).toHaveAttribute('href', 'https://claude.ai/customize/connectors/yours');
+  await expect(connectorPage.getByRole('link', { name: 'Open your connectors' })).toHaveAttribute(
+    'href',
+    'https://claude.ai/customize/connectors/yours',
+  );
   await expect(connectorPage.locator('code')).toHaveText(
-    'https://kivuno.vercel.app/api/claude/mcp',
+    'https://nsc-multi-harness.vercel.app/api/claude/mcp',
   );
   assert(await connectorPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await connectorPage.getByRole('link', { name: 'Connector privacy notice' }).click();

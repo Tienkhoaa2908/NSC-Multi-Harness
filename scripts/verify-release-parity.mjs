@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import desktopSecurity from '../desktop/security.cjs';
 import { isAutomatedRelease, readDesktopReleaseSource } from './desktop-release-assets.mjs';
 
-const portalOrigin = 'https://kivuno.vercel.app';
+const portalOrigin = 'https://nsc-multi-harness.vercel.app';
 const macPlatform = 'darwin-arm64';
 const sha256 = /^[a-f0-9]{64}$/i;
 const stableVersion = /^\d+\.\d+\.\d+$/;

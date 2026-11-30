@@ -36,7 +36,7 @@ def acquire():
         dest = CACHE / f'{key}.jpg'
         if not dest.exists():
             url = f'https://upload.wikimedia.org/wikipedia/commons/{bucket}/{filename}?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original'
-            req = urllib.request.Request(url, headers={'User-Agent': 'KivunoPhotoAttribution/1.0 (https://github.com/dakiemdarktharr/WWW)', 'Referer': 'https://commons.wikimedia.org/'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'KivunoPhotoAttribution/1.0 (https://github.com/Tienkhoaa2908/NSC-Multi-Harness)', 'Referer': 'https://commons.wikimedia.org/'})
             with urllib.request.urlopen(req, timeout=60) as response:
                 dest.write_bytes(response.read())
         if hashlib.sha256(dest.read_bytes()).hexdigest() != checksum:

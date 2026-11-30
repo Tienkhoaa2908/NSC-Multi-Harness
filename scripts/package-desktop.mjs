@@ -117,7 +117,7 @@ if (macosArtifact) {
       updateUrl.pathname.endsWith(`/${updateFilename}`);
     const validUpdatePath = updateUrl.pathname === `/downloads/${updateFilename}` || isGitHubUpdate;
     const trustedUpdateOrigin =
-      updateUrl.origin === 'https://kivuno.vercel.app' ||
+      updateUrl.origin === 'https://nsc-multi-harness.vercel.app' ||
       updateUrl.origin === 'https://b42qbyq8gad5gspx.public.blob.vercel-storage.com' ||
       isGitHubUpdate;
     if (

@@ -13,5 +13,5 @@ test('recovery email links are restricted to the HTTPS application origin', () =
   const email = resetEmail('https://kivuno.test/reset?token=abc&other="x"', 'https://kivuno.test');
   assert.match(email.html, /&amp;other=/);
   assert.doesNotMatch(email.html, /<script|<img|<iframe/i);
-  assert.match(email.text, /daethphate@gmail.com/);
+  assert.match(email.text, /khoadao29082007@gmail.com/);
 });

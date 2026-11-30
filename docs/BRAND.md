@@ -58,4 +58,4 @@ The group conversation is an interactive local simulation. Its messages, activit
 
 The application identity `club.nosleep.relay`, existing `RELAY_*` environment variables, `relay-*` events, local state directories and `mesh` API identifiers remain stable. Existing chat history is not rewritten. Visual and copy changes do not migrate or delete credentials, wallets, projects or checkpoints.
 
-The public website and packaged desktop cloud default use `https://kivuno.vercel.app`. Preserve configured origins and existing sign-in compatibility, including installations using `https://nosleepclub-relay.vercel.app`. The source repository remains `dakiemdarktharr/WWW`.
+The public website and packaged desktop cloud default use `https://nsc-multi-harness.vercel.app`. Preserve configured origins and existing sign-in compatibility. The source repository is `Tienkhoaa2908/NSC-Multi-Harness`.

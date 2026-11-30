@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /desktop/
-Sitemap: https://kivuno.vercel.app/sitemap.xml
+Sitemap: https://nsc-multi-harness.vercel.app/sitemap.xml

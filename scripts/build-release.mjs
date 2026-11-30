@@ -83,7 +83,10 @@ if (published) {
   ) {
     const source = parity.metadata.autoUpdate?.assetSource;
     const filename = `Kivuno-${macos.version}-macOS-arm64.zip`;
-    if (source && macos.autoUpdate.url === `https://kivuno.vercel.app/downloads/${filename}`) {
+    if (
+      source &&
+      macos.autoUpdate.url === `https://nsc-multi-harness.vercel.app/downloads/${filename}`
+    ) {
       if (
         !desktopSecurity.githubMacReleaseAsset(source, '.zip') ||
         !new URL(source).pathname.endsWith(`/${filename}`)

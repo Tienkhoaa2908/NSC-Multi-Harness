@@ -1,6 +1,6 @@
 {
   "version": "0.8.8",
-  "url": "https://kivuno.vercel.app/downloads/Kivuno-0.8.8-macOS-arm64.dmg",
+  "url": "https://nsc-multi-harness.vercel.app/downloads/Kivuno-0.8.8-macOS-arm64.dmg",
   "sha256": "05c6a0ee0ea653c5f5dc96ce5232d72ddcc242916352e9f1847d69b5ab16cb98",
   "size": 430702227,
   "platform": "darwin-arm64",
@@ -12,6 +12,6 @@
     "size": 428061958,
     "platform": "darwin-arm64",
     "format": "zip",
-    "url": "https://github.com/dakiemdarktharr/WWW/releases/download/v0.8.8/Kivuno-0.8.8-macOS-arm64.zip"
+    "url": "https://github.com/Tienkhoaa2908/NSC-Multi-Harness/releases/download/v0.8.8/Kivuno-0.8.8-macOS-arm64.zip"
   }
 }

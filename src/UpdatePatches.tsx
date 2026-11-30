@@ -6,6 +6,16 @@ import { usePortalLocale } from './PortalLocale';
 // Sources: docs/RELEASE-*.md.
 const patches = [
   {
+    version: '0.9.22',
+    date: '2026-12-01',
+    fixes: [
+      {
+        vi: 'Website, bản tải và cập nhật ứng dụng chuyển sang nsc-multi-harness.vercel.app. Bản phát hành Windows, Linux và macOS được xây dựng và xác minh tự động trên GitHub.',
+        en: 'The website, downloads and app updates now use nsc-multi-harness.vercel.app. Windows, Linux and macOS releases are built and verified automatically on GitHub.',
+      },
+    ],
+  },
+  {
     version: '0.9.19',
     date: '2026-11-22',
     fixes: [
@@ -304,8 +314,8 @@ const patches = [
         en: 'Working teammates show activity bubbles, Sessions opens automatically, and model/reasoning changes apply to the next turn.',
       },
       {
-        vi: 'Địa chỉ mới kivuno.vercel.app, bản tải Windows/Linux 0.7.2 và thông tin tìm kiếm cập nhật.',
-        en: 'New kivuno.vercel.app address, Windows/Linux 0.7.2 downloads, and updated search metadata.',
+        vi: 'Địa chỉ mới nsc-multi-harness.vercel.app, bản tải Windows/Linux 0.7.2 và thông tin tìm kiếm cập nhật.',
+        en: 'New nsc-multi-harness.vercel.app address, Windows/Linux 0.7.2 downloads, and updated search metadata.',
       },
     ],
   },

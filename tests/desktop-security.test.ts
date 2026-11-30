@@ -57,28 +57,58 @@ test('desktop updates require a newer verified package for the current platform'
       },
     },
   };
-  const mac = desktopUpdate(manifest, '0.8.4', 'darwin', 'arm64', 'https://kivuno.vercel.app');
+  const mac = desktopUpdate(
+    manifest,
+    '0.8.4',
+    'darwin',
+    'arm64',
+    'https://nsc-multi-harness.vercel.app',
+  );
   assert.equal(mac.status.hasUpdate, false);
   assert.equal(mac.status.latestVersion, '0.8.4');
   assert.equal(mac.updateArtifact, null);
-  const windows = desktopUpdate(manifest, '0.8.2', 'win32', 'x64', 'https://kivuno.vercel.app');
+  const windows = desktopUpdate(
+    manifest,
+    '0.8.2',
+    'win32',
+    'x64',
+    'https://nsc-multi-harness.vercel.app',
+  );
   assert.equal(windows.status.downloadAvailable, true);
   assert.match(windows.updateArtifact.url, /0\.8\.5-Setup\.exe$/);
-  const linux = desktopUpdate(manifest, '0.8.2', 'linux', 'x64', 'https://kivuno.vercel.app');
+  const linux = desktopUpdate(
+    manifest,
+    '0.8.2',
+    'linux',
+    'x64',
+    'https://nsc-multi-harness.vercel.app',
+  );
   assert.equal(linux.status.downloadAvailable, true);
   assert.match(linux.updateArtifact.url, /0\.8\.5-linux-x64\.tar\.gz$/);
-  const linuxArm = desktopUpdate(manifest, '0.8.2', 'linux', 'arm64', 'https://kivuno.vercel.app');
+  const linuxArm = desktopUpdate(
+    manifest,
+    '0.8.2',
+    'linux',
+    'arm64',
+    'https://nsc-multi-harness.vercel.app',
+  );
   assert.equal(linuxArm.status.downloadAvailable, false);
-  const olderMac = desktopUpdate(manifest, '0.8.2', 'darwin', 'arm64', 'https://kivuno.vercel.app');
+  const olderMac = desktopUpdate(
+    manifest,
+    '0.8.2',
+    'darwin',
+    'arm64',
+    'https://nsc-multi-harness.vercel.app',
+  );
   assert.equal(olderMac.status.downloadAvailable, false);
   manifest.platforms.windows.url = 'https://attacker.test/downloads/Kivuno-0.8.5-Setup.exe';
   assert.throws(
-    () => desktopUpdate(manifest, '0.8.2', 'win32', 'x64', 'https://kivuno.vercel.app'),
+    () => desktopUpdate(manifest, '0.8.2', 'win32', 'x64', 'https://nsc-multi-harness.vercel.app'),
     /invalid installer/,
   );
   manifest.platforms.linux.url = '/downloads/Kivuno-0.8.4-linux-x64.tar.gz';
   assert.throws(
-    () => desktopUpdate(manifest, '0.8.2', 'linux', 'x64', 'https://kivuno.vercel.app'),
+    () => desktopUpdate(manifest, '0.8.2', 'linux', 'x64', 'https://nsc-multi-harness.vercel.app'),
     /invalid installer/,
   );
 });
@@ -90,10 +120,10 @@ test('macOS updates accept only version-matched GitHub release assets and truste
       macos: {
         available: true,
         version: '0.8.5',
-        url: 'https://kivuno.vercel.app/downloads/Kivuno-0.8.5-macOS-arm64.dmg',
+        url: 'https://nsc-multi-harness.vercel.app/downloads/Kivuno-0.8.5-macOS-arm64.dmg',
         autoUpdate: {
           version: '0.8.5',
-          url: 'https://github.com/dakiemdarktharr/WWW/releases/download/v0.8.5/Kivuno-0.8.5-macOS-arm64.zip',
+          url: 'https://github.com/Tienkhoaa2908/NSC-Multi-Harness/releases/download/v0.8.5/Kivuno-0.8.5-macOS-arm64.zip',
           sha256: 'a'.repeat(64),
           size: 1024,
           platform: 'darwin-arm64',
@@ -102,7 +132,13 @@ test('macOS updates accept only version-matched GitHub release assets and truste
       },
     },
   };
-  const update = desktopUpdate(manifest, '0.8.4', 'darwin', 'arm64', 'https://kivuno.vercel.app');
+  const update = desktopUpdate(
+    manifest,
+    '0.8.4',
+    'darwin',
+    'arm64',
+    'https://nsc-multi-harness.vercel.app',
+  );
   assert.equal(update.status.downloadAvailable, true);
   assert.equal(update.updateArtifact.url, manifest.platforms.macos.autoUpdate.url);
   assert.equal(update.updateArtifact.size, 1024);
@@ -112,8 +148,8 @@ test('macOS updates accept only version-matched GitHub release assets and truste
   );
   manifest.platforms.macos.autoUpdate.url = macReleaseUrl;
   assert.equal(
-    desktopUpdate(manifest, '0.8.4', 'darwin', 'arm64', 'https://kivuno.vercel.app').updateArtifact
-      .url,
+    desktopUpdate(manifest, '0.8.4', 'darwin', 'arm64', 'https://nsc-multi-harness.vercel.app')
+      .updateArtifact.url,
     macReleaseUrl,
   );
   assert.equal(githubMacReleaseAsset(macReleaseUrl.replace('-macos/', '-macos-r2/'), '.zip'), true);
@@ -123,8 +159,8 @@ test('macOS updates accept only version-matched GitHub release assets and truste
     platforms: { ...manifest.platforms, macos: macosWithoutZip },
   };
   assert.equal(
-    desktopUpdate(dmgFallback, '0.8.4', 'darwin', 'arm64', 'https://kivuno.vercel.app').status
-      .downloadAvailable,
+    desktopUpdate(dmgFallback, '0.8.4', 'darwin', 'arm64', 'https://nsc-multi-harness.vercel.app')
+      .status.downloadAvailable,
     false,
   );
   assert.equal(githubMacReleaseAsset(manifest.platforms.macos.autoUpdate.url, '.zip'), true);
@@ -137,7 +173,7 @@ test('macOS updates accept only version-matched GitHub release assets and truste
   );
   assert.equal(
     githubMacReleaseAsset(
-      'https://github.com/dakiemdarktharr/WWW/releases/download/v0.8.4/Kivuno-0.8.5-macOS-arm64.zip',
+      'https://github.com/Tienkhoaa2908/NSC-Multi-Harness/releases/download/v0.8.4/Kivuno-0.8.5-macOS-arm64.zip',
       '.zip',
     ),
     false,
@@ -153,16 +189,17 @@ test('macOS updates accept only version-matched GitHub release assets and truste
     false,
   );
   manifest.platforms.macos.autoUpdate.url =
-    'https://github.com/dakiemdarktharr/WWW/releases/download/v0.8.4-macos/Kivuno-0.8.5-macOS-arm64.zip';
+    'https://github.com/Tienkhoaa2908/NSC-Multi-Harness/releases/download/v0.8.4-macos/Kivuno-0.8.5-macOS-arm64.zip';
   assert.throws(
-    () => desktopUpdate(manifest, '0.8.4', 'darwin', 'arm64', 'https://kivuno.vercel.app'),
+    () =>
+      desktopUpdate(manifest, '0.8.4', 'darwin', 'arm64', 'https://nsc-multi-harness.vercel.app'),
     /invalid installer link/,
   );
 });
 
 test('macOS updater follows GitHub asset redirects and rejects untrusted hosts', async () => {
   const releaseUrl =
-    'https://github.com/dakiemdarktharr/WWW/releases/download/v0.8.5/Kivuno-0.8.5-macOS-arm64.zip';
+    'https://github.com/Tienkhoaa2908/NSC-Multi-Harness/releases/download/v0.8.5/Kivuno-0.8.5-macOS-arm64.zip';
   const assetUrl =
     'https://release-assets.githubusercontent.com/github-production-release-asset/1/file?sig=test';
   const requests: Array<{ url: string; redirect: string }> = [];
@@ -197,7 +234,7 @@ test('artifact download reports progress and rejects changed bytes', async (t) =
   t.after(() => rm(directory, { recursive: true, force: true }));
   const contents = 'artifact';
   const artifact = {
-    url: 'https://kivuno.vercel.app/downloads/Kivuno-0.8.5-Setup.exe',
+    url: 'https://nsc-multi-harness.vercel.app/downloads/Kivuno-0.8.5-Setup.exe',
     sha256: createHash('sha256').update(contents).digest('hex'),
     size: contents.length,
   };

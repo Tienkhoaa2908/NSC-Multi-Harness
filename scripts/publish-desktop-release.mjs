@@ -8,7 +8,7 @@ import {
   verifyGitHubReleaseAssets,
 } from './desktop-release-assets.mjs';
 
-const repository = 'dakiemdarktharr/WWW';
+const repository = 'Tienkhoaa2908/NSC-Multi-Harness';
 const [mode, directory, commit] = process.argv.slice(2);
 if (!['verify', 'publish'].includes(mode) || !directory || !/^[a-f0-9]{40}$/.test(commit ?? ''))
   throw new Error('Use verify or publish with the candidate directory and full commit SHA.');
@@ -74,7 +74,7 @@ if (!release || release.targetCommitish !== commit || release.isPrerelease)
 const endpoint = new URL(release.apiUrl);
 if (
   endpoint.origin !== 'https://api.github.com' ||
-  !/^\/repos\/dakiemdarktharr\/WWW\/releases\/\d+$/.test(endpoint.pathname)
+  !/^\/repos\/Tienkhoaa2908\/NSC-Multi-Harness\/releases\/\d+$/.test(endpoint.pathname)
 )
   throw new Error('Invalid GitHub release endpoint.');
 

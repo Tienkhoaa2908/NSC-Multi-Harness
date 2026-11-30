@@ -6,7 +6,7 @@ import { PortalThemeProvider, PortalThemeToggle } from './PortalTheme';
 import './billing.css';
 import './ClaudeConnectorGuide.css';
 
-const address = 'https://kivuno.vercel.app' + claudeMcpPath;
+const address = 'https://nsc-multi-harness.vercel.app' + claudeMcpPath;
 const support = 'khoadao29082007@gmail.com';
 
 function Guide({ vi }: { vi: boolean }) {

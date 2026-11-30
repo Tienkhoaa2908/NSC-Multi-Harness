@@ -29,7 +29,7 @@ A durable, fenced signer lane serializes nonces. Pending transactions retain the
 
 ## Production configuration
 
-Set these on the `www` Vercel project's **Production** environment and redeploy:
+Set these on the `nsc-multi-harness` Vercel project's **Production** environment and redeploy:
 
 - `KIVUNO_BILLING_MODE=sponsored-demo`
 - `KIVUNO_FUJI_RECEIPT_KEY`: sensitive server-only variable for the dedicated receipt wallet. Never prefix it with `VITE_`, place it in source, or use the user's wallet key.

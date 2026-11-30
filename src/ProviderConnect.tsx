@@ -516,8 +516,8 @@ export function ExternalConnection({
           <button
             className="text-button"
             onClick={() =>
-              void openExternal('https://kivuno.vercel.app/claude/guide').catch((cause) =>
-                setError(cause.message),
+              void openExternal('https://nsc-multi-harness.vercel.app/claude/guide').catch(
+                (cause) => setError(cause.message),
               )
             }
           >

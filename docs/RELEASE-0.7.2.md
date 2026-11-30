@@ -1,6 +1,6 @@
 # Kivuno 0.7.2
 
-Website: https://kivuno.vercel.app
+Website: https://nsc-multi-harness.vercel.app
 
 ## Group chat
 
@@ -27,7 +27,7 @@ Existing approval rules still apply: chat is read-only, implementation uses scop
 
 Actual running/starting sessions show a working bubble and open the Sessions side panel. The animation indicates activity, not access to private model reasoning. Model and supported reasoning settings can be changed while running; changes apply to the next turn. Reduced-motion preferences disable the pulse.
 
-Windows and Linux downloads use version 0.7.2. The old production hostname redirects to `kivuno.vercel.app`; canonical metadata, robots.txt and sitemap use the new hostname. Search engines decide when to index it. Existing desktop versions should be upgraded to use the new sign-in origin; workspace data and separate AI profiles remain intact.
+Windows and Linux downloads use version 0.7.2. The old production hostname redirects to `nsc-multi-harness.vercel.app`; canonical metadata, robots.txt and sitemap use the new hostname. Search engines decide when to index it. Existing desktop versions should be upgraded to use the new sign-in origin; workspace data and separate AI profiles remain intact.
 
 ## Validation
 

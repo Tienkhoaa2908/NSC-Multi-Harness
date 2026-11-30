@@ -17,7 +17,7 @@ import {
 const version = '0.9.12';
 const commit = 'b'.repeat(40);
 const hash = (data) => createHash('sha256').update(data).digest('hex');
-const githubRoot = `https://github.com/dakiemdarktharr/WWW/releases/download/v${version}/`;
+const githubRoot = `https://github.com/Tienkhoaa2908/NSC-Multi-Harness/releases/download/v${version}/`;
 
 async function fixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'kivuno-release-'));
@@ -124,7 +124,7 @@ test('the deployed feed preserves first-party updater URLs and mirrors the verif
   );
   const feed = JSON.parse(await readFile(path.join(downloads, 'release.json'), 'utf8'));
   assert.equal(feed.platforms.macos.url, githubRoot + manifest.artifacts.macos.filename);
-  const portal = 'https://kivuno.vercel.app';
+  const portal = 'https://nsc-multi-harness.vercel.app';
   for (const [os, arch, name] of [
     ['win32', 'x64', 'windows'],
     ['linux', 'x64', 'linux'],

@@ -10,7 +10,7 @@ import {
 
 function macMetadata(version) {
   const prefix = `Kivuno-${version}-macOS-arm64`;
-  const downloads = 'https://kivuno.vercel.app/downloads/';
+  const downloads = 'https://nsc-multi-harness.vercel.app/downloads/';
   return {
     version,
     platform: 'darwin-arm64',
@@ -23,7 +23,7 @@ function macMetadata(version) {
       format: 'zip',
       url: downloads + prefix + '.zip',
       assetSource:
-        `https://github.com/dakiemdarktharr/WWW/releases/download/v${version}-macos/` +
+        `https://github.com/Tienkhoaa2908/NSC-Multi-Harness/releases/download/v${version}-macos/` +
         prefix +
         '.zip',
       sha256: 'b'.repeat(64),
@@ -37,7 +37,7 @@ async function releaseRepo(t, version, mac, { includeDmgRedirect = true } = {}) 
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(path.join(root, 'release-artifacts'));
   const dmgPath = new URL(mac.url).pathname;
-  const dmgSource = `https://github.com/dakiemdarktharr/WWW/releases/download/v${mac.version}-macos/${path.basename(dmgPath)}`;
+  const dmgSource = `https://github.com/Tienkhoaa2908/NSC-Multi-Harness/releases/download/v${mac.version}-macos/${path.basename(dmgPath)}`;
   const files = {
     'package.json': { version },
     'release-history.json': [version],

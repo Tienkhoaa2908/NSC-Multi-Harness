@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   prepare:
-    if: github.repository == 'dakiemdarktharr/WWW' && !github.event.repository.private
+    if: github.repository == 'Tienkhoaa2908/NSC-Multi-Harness' && !github.event.repository.private
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:

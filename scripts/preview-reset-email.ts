@@ -4,8 +4,8 @@ import { resetEmail } from '../server/reset-email.ts';
 
 await mkdir('.local', { recursive: true });
 const email = resetEmail(
-  'https://kivuno.vercel.app/reset-password#token=DEMO-NOT-A-REAL-TOKEN',
-  'https://kivuno.vercel.app',
+  'https://nsc-multi-harness.vercel.app/reset-password#token=DEMO-NOT-A-REAL-TOKEN',
+  'https://nsc-multi-harness.vercel.app',
 );
 await writeFile('.local/reset-email-preview.html', email.html);
 const browser = await chromium.launch();

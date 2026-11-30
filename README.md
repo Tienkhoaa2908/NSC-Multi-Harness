@@ -8,7 +8,7 @@
 >
 > **Vietnamese below** · [Tiếng Việt](#phần-tiếng-việt)
 
-This repository is my own copy of NoSleepClub's Kivuno project, originally developed at [dakiemdarktharr/WWW](https://github.com/dakiemdarktharr/WWW). It keeps the complete commit history of every contributor. I was a core contributor, and this README describes the product and my part in it.
+Kivuno is a NoSleepClub team project. I was a core contributor, and this README describes the product and my part in it.
 
 When a team builds software with several AI assistants, requests get passed between separate sessions, progress has to be collected by hand, and changes collide. Kivuno puts everything in one workspace attached to a Git project: discussion, planning, task assignment and review. Independent tasks run in parallel in their own Git worktrees, and a person approves each result before it is merged.
 
@@ -64,25 +64,25 @@ Code: [`server/claude-oauth.ts`](server/claude-oauth.ts), [`server/claude-web.ts
 
 ## What Kivuno does
 
-| Area                 | What it does                                                                     |
-| -------------------- | -------------------------------------------------------------------------------- |
-| **Chat**             | Project discussion, requests, and replies from each team member.                 |
-| **Team**             | Provider profiles, connections, models and available usage.                      |
-| **Sade / Workroom**  | Dependency-aware planning, assignment and coordinated execution.                 |
-| **Sessions / Tasks** | Sessions, progress, tools and assigned tasks.                                    |
-| **Reviews**          | Diffs and test evidence; request changes or approve integration.                 |
-| **Plans & payment**  | Choose, activate and renew a plan on Avalanche Fuji.                             |
-| **Project access**   | AEGIS policies, machine permissions and approvals, under **Advanced**.           |
+| Area                 | What it does                                                           |
+| -------------------- | ---------------------------------------------------------------------- |
+| **Chat**             | Project discussion, requests, and replies from each team member.       |
+| **Team**             | Provider profiles, connections, models and available usage.            |
+| **Sade / Workroom**  | Dependency-aware planning, assignment and coordinated execution.       |
+| **Sessions / Tasks** | Sessions, progress, tools and assigned tasks.                          |
+| **Reviews**          | Diffs and test evidence; request changes or approve integration.       |
+| **Plans & payment**  | Choose, activate and renew a plan on Avalanche Fuji.                   |
+| **Project access**   | AEGIS policies, machine permissions and approvals, under **Advanced**. |
 
 Task locks, edit scopes and leases keep agents from taking the same task or editing over each other. After an interruption Kivuno keeps its state so the user can check it and recover.
 
 ### AI providers
 
-| Provider        | Integration                                                                                     |
-| --------------- | ----------------------------------------------------------------------------------------------- |
-| **Codex**       | Official Codex App Server with ChatGPT sign-in and a separate configuration for each profile.   |
-| **Antigravity** | CLI over ACP with the Google account on the machine, after the user confirms it.                |
-| **Claude**      | Claude Web, Claude Desktop or Claude Code over MCP.                                             |
+| Provider        | Integration                                                                                   |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| **Codex**       | Official Codex App Server with ChatGPT sign-in and a separate configuration for each profile. |
+| **Antigravity** | CLI over ACP with the Google account on the machine, after the user confirms it.              |
+| **Claude**      | Claude Web, Claude Desktop or Claude Code over MCP.                                           |
 
 Kivuno uses each account's own access and quota. It never creates provider accounts or switches to a paid API by itself.
 
@@ -96,12 +96,12 @@ The contest demo charges nothing. Plus and Max show prices of **2 USDC** and **6
 4. **Contract settles.** `KivunoPlansSponsored` verifies the signature, blocks replays, forwards 0 USDC to the owner wallet, stores the plan and expiry, and emits `PlanPaid`.
 5. **Kivuno grants access.** The server checks the receipt and the order's events, then syncs the user's plan from the chain.
 
-| Component                     | Fuji address                                                                                                                    |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| **KivunoPlansSponsored**      | [`0xC3b323443C6964404880b04F949636f742671474`](https://testnet.snowtrace.io/address/0xC3b323443C6964404880b04F949636f742671474) |
-| **Circle test USDC**          | [`0x5425890298aed601595a70AB815c96711a31Bc65`](https://testnet.snowtrace.io/address/0x5425890298aed601595a70AB815c96711a31Bc65) |
-| **Project gas wallet**        | [`0xDcAdCD82de8dadB9d086c579553112bB8B293d78`](https://testnet.snowtrace.io/address/0xDcAdCD82de8dadB9d086c579553112bB8B293d78) |
-| **Owner wallet**              | [`0x2b5A65B5C404b48Ba775d3A9ea7ee9EAF2BC2805`](https://testnet.snowtrace.io/address/0x2b5A65B5C404b48Ba775d3A9ea7ee9EAF2BC2805) |
+| Component                | Fuji address                                                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| **KivunoPlansSponsored** | [`0xC3b323443C6964404880b04F949636f742671474`](https://testnet.snowtrace.io/address/0xC3b323443C6964404880b04F949636f742671474) |
+| **Circle test USDC**     | [`0x5425890298aed601595a70AB815c96711a31Bc65`](https://testnet.snowtrace.io/address/0x5425890298aed601595a70AB815c96711a31Bc65) |
+| **Project gas wallet**   | [`0xDcAdCD82de8dadB9d086c579553112bB8B293d78`](https://testnet.snowtrace.io/address/0xDcAdCD82de8dadB9d086c579553112bB8B293d78) |
+| **Owner wallet**         | [`0x2b5A65B5C404b48Ba775d3A9ea7ee9EAF2BC2805`](https://testnet.snowtrace.io/address/0x2b5A65B5C404b48Ba775d3A9ea7ee9EAF2BC2805) |
 
 [Contract source](contracts/KivunoPlansSponsored.sol) · [ABI and bytecode](shared/kivuno-plans-sponsored-artifact.json) · [Sourcify verification](https://repo.sourcify.dev/43113/0xC3b323443C6964404880b04F949636f742671474) · [Architecture and configuration](docs/KIVUNO-SPONSORED-BILLING.md)
 
@@ -137,13 +137,13 @@ npm start
 
 Open `http://127.0.0.1:4317`. For UI development, run `npm run dev` and open `http://127.0.0.1:5173`.
 
-| Command                   | Purpose                                     |
-| ------------------------- | ------------------------------------------- |
-| `npm test`                | Unit and integration tests.                 |
-| `npm run test:portal`     | Website, sign-in and desktop pairing.       |
-| `npm run test:desktop`    | Desktop UI.                                 |
-| `npm run check`           | Formatting, tests and build.                |
-| `npm run payment:compile` | Compile the Fuji contracts.                 |
+| Command                   | Purpose                               |
+| ------------------------- | ------------------------------------- |
+| `npm test`                | Unit and integration tests.           |
+| `npm run test:portal`     | Website, sign-in and desktop pairing. |
+| `npm run test:desktop`    | Desktop UI.                           |
+| `npm run check`           | Formatting, tests and build.          |
+| `npm run payment:compile` | Compile the Fuji contracts.           |
 
 Test the plan purchase flow:
 
@@ -153,9 +153,9 @@ node --import tsx --test tests/billing.test.ts tests/sponsored-billing.test.ts t
 
 More guides: [desktop install and releases](docs/DESKTOP.md) · [AI providers](docs/PROVIDERS.md) · [MCP connections](docs/EXTERNAL-MESH.md) · [AEGIS project access](docs/AEGIS.md).
 
-## Credits and license
+## License
 
-Kivuno is a NoSleepClub project, originally developed at [dakiemdarktharr/WWW](https://github.com/dakiemdarktharr/WWW). All contributors' commits are preserved in this repository's history. It is an independent project, not an official product of the AI providers it integrates. The code is released under the [MIT License](LICENSE).
+Kivuno is a NoSleepClub project. It is an independent project, not an official product of the AI providers it integrates. The code is released under the [MIT License](LICENSE).
 
 ---
 
@@ -163,7 +163,7 @@ Kivuno is a NoSleepClub project, originally developed at [dakiemdarktharr/WWW](h
 
 > **Team1 Vietnam UniHack 2026** · đội NoSleepClub · xây dựng trên **Avalanche Fuji**
 
-Repository này là bản riêng của mình cho dự án Kivuno của NoSleepClub, phát triển ban đầu tại [dakiemdarktharr/WWW](https://github.com/dakiemdarktharr/WWW), giữ nguyên toàn bộ lịch sử commit của mọi thành viên. Mình là một trong những người đóng góp chính, và README này mô tả sản phẩm cùng phần việc của mình.
+Kivuno là dự án của đội NoSleepClub. Mình là một trong những người đóng góp chính, và README này mô tả sản phẩm cùng phần việc của mình.
 
 Khi một nhóm dùng nhiều trợ lý AI để phát triển phần mềm, yêu cầu bị chuyển qua lại giữa các phiên riêng, tiến độ phải tổng hợp thủ công và các thay đổi dễ chồng chéo. Kivuno đưa mọi thứ vào một không gian làm việc chung gắn với dự án Git: trao đổi, lập kế hoạch, phân công và duyệt thay đổi. Các nhiệm vụ độc lập chạy song song trong Git worktree riêng, và người phụ trách duyệt kết quả trước khi tích hợp.
 
@@ -213,4 +213,4 @@ npm start
 
 Mở `http://127.0.0.1:4317`. Để phát triển giao diện, chạy `npm run dev` và mở `http://127.0.0.1:5173`.
 
-Kivuno là dự án của NoSleepClub, phát triển ban đầu tại [dakiemdarktharr/WWW](https://github.com/dakiemdarktharr/WWW). Mã nguồn phát hành theo [giấy phép MIT](LICENSE).
+Kivuno là dự án của NoSleepClub. Mã nguồn phát hành theo [giấy phép MIT](LICENSE).

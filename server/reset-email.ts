@@ -29,7 +29,7 @@ export function resetEmail(url: string, origin: string) {
     title = 'Tạo mật khẩu mới.';
   const body = 'Liên kết này có hiệu lực trong 15 phút và chỉ dùng một lần.';
   const note =
-    'Nếu bạn không yêu cầu đặt lại mật khẩu, hãy bỏ qua email này. Không chia sẻ liên kết với bất kỳ ai. Hỗ trợ: daethphate@gmail.com';
+    'Nếu bạn không yêu cầu đặt lại mật khẩu, hãy bỏ qua email này. Không chia sẻ liên kết với bất kỳ ai. Hỗ trợ: khoadao29082007@gmail.com';
   return {
     subject: 'Đặt lại mật khẩu Kivuno',
     text: `${title}\n${body}\n${link}\n${note}\nKivuno không yêu cầu bạn gửi mật khẩu qua email.`,
@@ -43,7 +43,7 @@ export function passwordChangedEmail(origin: string) {
   const body =
     'Các phiên đăng nhập và kết nối desktop trước đó đã được thu hồi. Đăng nhập lại bằng mật khẩu mới của bạn.';
   const note =
-    'Nếu bạn không thực hiện thay đổi này, hãy vào Kivuno và dùng Quên mật khẩu để bảo vệ tài khoản. Hỗ trợ: daethphate@gmail.com';
+    'Nếu bạn không thực hiện thay đổi này, hãy vào Kivuno và dùng Quên mật khẩu để bảo vệ tài khoản. Hỗ trợ: khoadao29082007@gmail.com';
   return {
     subject: 'Mật khẩu Kivuno đã được cập nhật',
     text: `${title}\n${body}\n${link}\n${note}`,

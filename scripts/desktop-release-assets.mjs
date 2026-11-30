@@ -7,12 +7,12 @@ import releaseDownload from '../desktop/release-download.cjs';
 import desktopSecurity from '../desktop/security.cjs';
 
 export const releaseManifestName = 'kivuno-desktop-release.json';
-const repository = 'dakiemdarktharr/WWW';
+const repository = 'Tienkhoaa2908/NSC-Multi-Harness';
 const stableVersion = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const sha256 = /^[a-f0-9]{64}$/;
 const sha = /^[a-f0-9]{40}$/;
 const legacyVersion = '0.9.11';
-const portal = 'https://kivuno.vercel.app';
+const portal = 'https://nsc-multi-harness.vercel.app';
 
 export function compareVersions(left, right) {
   if (!stableVersion.test(left) || !stableVersion.test(right))
