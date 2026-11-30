@@ -19,13 +19,15 @@ npm run dev:fuji-demo
 
 ## Biên nhận Fuji cho giám khảo
 
-Một đơn QR mô phỏng đã cấp **Max** từ **20:34:42 ngày 19/11/2026** đến **20:34:42 ngày 19/12/2026**, giờ Việt Nam. Kivuno đã ghi mã cam kết của lần cấp quyền lên Fuji C-Chain, chain ID `43113`, tại block **61.332.957**. [Biên nhận JSON](../public/kivuno-qr-fuji.json) · [Giao dịch trên Fuji Explorer](https://build.avax.network/explorer/fuji/c-chain/tx/0xa84e75b8c8524e6c307a3121092cde377cdb4a525e7d0785422d00bc87e1eb97).
+No public QR attestation is currently selected for this deployment. Local QR receipts remain verifiable on the local EVM. A new public example must be prepared from this instance's own reconciled order and signed by its configured issuer; changing an address in a historical receipt would invalidate its commitment.
 
-Giám khảo có thể tải repo, cài các phụ thuộc theo hướng dẫn ở trên và chạy lệnh dưới đây ở thư mục gốc. Lệnh chỉ đọc RPC Fuji. Nó tính lại SHA-256 từ gói, thời hạn, địa chỉ phát hành và biên nhận cục bộ, kiểm tra dữ liệu đầu vào của giao dịch cùng địa chỉ gửi, nhận, giá trị, trạng thái và block. Không cần ví hoặc dữ liệu tài khoản Kivuno. Khi chạy bản demo, [trang đối chiếu](http://127.0.0.1:5173/tools/kivuno-qr-fuji.html) cũng thực hiện phép kiểm tra này.
+After preparing and recording a new receipt, verify it with:
 
 ```console
 node scripts/fuji-qr-receipt.mjs verify
 ```
+
+The command reads Fuji RPC and checks the digest, sender, recipient, value, receipt and canonical block. The local [verification page](http://127.0.0.1:5173/tools/kivuno-qr-fuji.html) performs the same checks once a receipt is published.
 
 Nguồn về quyền được cấp là đơn đã đối soát, bút toán ghi có mô phỏng và trạng thái gói của Kivuno. Ví phát hành gửi cho chính mình 0 AVAX, kèm mã cam kết 32 byte. Chữ ký và block công khai chứng minh Kivuno đã công bố bản ghi đó. Tên người mua, mã đơn, thông tin ngân hàng và mã ngẫu nhiên riêng của đơn đều ở ngoài chuỗi. Trong màn hình mua gói, liên kết Fuji chỉ xuất hiện khi cả gói, thời hạn và biên nhận cục bộ của đơn khớp với mẫu đã công bố.
 

@@ -18,28 +18,28 @@ Fuji C-Chain dùng chain ID `43113`; Circle Fuji USDC là `0x5425890298aed601595
 
 ## Yêu cầu và quyết định hiện có
 
-| Nội dung                       | Trạng thái hiện tại                                                                                               |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| Mua gói theo tháng             | Đã chốt; thanh toán thủ công từng tháng                                                                           |
-| Tự gia hạn / agent tự chi tiền | Không; mỗi khoản chi cần người dùng xác nhận                                                                      |
-| Giới hạn Free                  | 3 provider profile/người; 3 người/group                                                                           |
-| Gói Plus                       | Thay tên Pro; 10 profile/người; 10 người/group                                                                    |
-| Gói Max                        | Không giới hạn profile và thành viên group                                                                        |
-| Báo giá VND trong demo QR      | Máy chủ tính từ mức tham chiếu 2 hoặc 6 USDC theo tỷ lệ minh họa và giữ số VND cho đơn trong 15 phút.             |
-| Tên gói                        | Đã chốt Plus thay Pro, giữ hạn mức 10/10                                                                          |
-| Tài sản demo                   | Fuji test USDC                                                                                                    |
-| Lượng USDC test                | Plus 2 USDC; Max 6 USDC; Fuji test token only                                                                     |
-| Người trả gas                  | Người mua trả gas bằng test AVAX                                                                                  |
-| Custody                        | Ví nhúng ký trong trình duyệt. Thiết bị giữ bản mã, máy chủ giữ khóa mở riêng theo tài khoản.                     |
-| Group                          | Chủ group mua gói; hạn mức theo gói của chủ group                                                                 |
-| Hạ gói/quá hạn                 | Giữ dữ liệu; khóa các profile/member vượt hạn mức đến khi giảm số lượng; chủ tài khoản chọn mục còn hoạt động     |
-| Hết hạn/hoàn tiền              | Fuji testnet: hết hạn là về Free, không hoàn tiền; gia hạn thủ công, không tự gia hạn                             |
-| Gia hạn cùng gói               | Cộng 30 ngày từ `max(now, paidUntil)`                                                                             |
-| Đổi Plus/Max giữa kỳ           | Tier đổi ngay; kỳ mới 30 ngày từ thời điểm mua; không hoàn/bù thời gian còn lại                                   |
-| Offline desktop                | Khi kết nối lại, đồng bộ entitlement hiện tại; không thể thu hồi ngay khi offline                                 |
-| Đổi ví                         | Chờ kỳ đã trả và yêu cầu mua cũ hết hạn trên Fuji, rồi ký bằng cả hai ví. Có thể khôi phục cùng địa chỉ trong kỳ. |
-| Ví deployer/treasury           | `0x2b5A65B5C404b48Ba775d3A9ea7ee9EAF2BC2805` là deployer và treasury Fuji.                                        |
-| Mainnet, tiền thật             | Chưa có quyết định; không triển khai trong phạm vi demo                                                           |
+| Nội dung                       | Trạng thái hiện tại                                                                                                   |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Mua gói theo tháng             | Đã chốt; thanh toán thủ công từng tháng                                                                               |
+| Tự gia hạn / agent tự chi tiền | Không; mỗi khoản chi cần người dùng xác nhận                                                                          |
+| Giới hạn Free                  | 3 provider profile/người; 3 người/group                                                                               |
+| Gói Plus                       | Thay tên Pro; 10 profile/người; 10 người/group                                                                        |
+| Gói Max                        | Không giới hạn profile và thành viên group                                                                            |
+| Báo giá VND trong demo QR      | Máy chủ tính từ mức tham chiếu 2 hoặc 6 USDC theo tỷ lệ minh họa và giữ số VND cho đơn trong 15 phút.                 |
+| Tên gói                        | Đã chốt Plus thay Pro, giữ hạn mức 10/10                                                                              |
+| Tài sản demo                   | Fuji test USDC                                                                                                        |
+| Lượng USDC test                | Plus 2 USDC; Max 6 USDC; Fuji test token only                                                                         |
+| Người trả gas                  | Người mua trả gas bằng test AVAX                                                                                      |
+| Custody                        | Ví nhúng ký trong trình duyệt. Thiết bị giữ bản mã, máy chủ giữ khóa mở riêng theo tài khoản.                         |
+| Group                          | Chủ group mua gói; hạn mức theo gói của chủ group                                                                     |
+| Hạ gói/quá hạn                 | Giữ dữ liệu; khóa các profile/member vượt hạn mức đến khi giảm số lượng; chủ tài khoản chọn mục còn hoạt động         |
+| Hết hạn/hoàn tiền              | Fuji testnet: hết hạn là về Free, không hoàn tiền; gia hạn thủ công, không tự gia hạn                                 |
+| Gia hạn cùng gói               | Cộng 30 ngày từ `max(now, paidUntil)`                                                                                 |
+| Đổi Plus/Max giữa kỳ           | Tier đổi ngay; kỳ mới 30 ngày từ thời điểm mua; không hoàn/bù thời gian còn lại                                       |
+| Offline desktop                | Khi kết nối lại, đồng bộ entitlement hiện tại; không thể thu hồi ngay khi offline                                     |
+| Đổi ví                         | Chờ kỳ đã trả và yêu cầu mua cũ hết hạn trên Fuji, rồi ký bằng cả hai ví. Có thể khôi phục cùng địa chỉ trong kỳ.     |
+| Ví deployer/treasury           | Treasury: `0xC23262Fc154975427e8C3b4a7415C138a0A89Ce5`; hosted relayer: `0x0b50C053c7903231867b2849192E8E18f66163E4`. |
+| Mainnet, tiền thật             | Chưa có quyết định; không triển khai trong phạm vi demo                                                               |
 
 Có thể chạy thử bằng `npm run dev:fuji-demo` và mở trang [thanh toán local](http://127.0.0.1:5173/billing).
 
@@ -62,7 +62,7 @@ Nguồn: [Team1 Vietnam UniHack](https://team1vn.xyz/), [topics.json](https://te
 | Shared Groups là mô hình cloud riêng; giới hạn hiện tại là 50 group do owner tạo và 32 người/group (`server/collaboration.ts:104-119`, `:162-174`).                               | Có thể đặt hạn mức group ở cloud API; cần tính cả lời mời đang pending để không lách hạn mức.                                       |
 | Better Auth có user ID cloud; cloud bootstrap gắn với workspace owner (`server/cloud-auth.ts:34-75`).                                                                             | Đây là khóa phù hợp hơn địa chỉ ví để biểu diễn entitlement Kivuno; wallet chỉ là phương tiện thanh toán.                           |
 | AEGIS là policy/evidence trên Fuji, không phải cổng thu tiền hay entitlement (`contracts/RelayAegis.sol`, `docs/AEGIS.md`).                                                       | Tạo module/payment contract độc lập; không tái dùng nhầm contract/key AEGIS.                                                        |
-| `contracts/KivunoPlans.sol` đã triển khai trên Fuji, `server/billing.ts` xác minh giao dịch.                                                                                      | Khi trình diễn, đối chiếu receipt, entitlement và quota của cùng một giao dịch.                                                     |
+| `contracts/KivunoPlans.sol` hỗ trợ luồng trả test USDC; checkout hosted dùng `KivunoPlansSponsored`.                                                                              | Khi trình diễn, đối chiếu receipt, entitlement và quota của cùng một giao dịch.                                                     |
 | `docs/SECURITY.md:11` nói public signup bị tắt, trong khi `server/cloud-auth.ts:82-127` và `tests/cloud-signup.test.ts:81-115` cho phép public email signup.                      | Cần sửa tài liệu hoặc quyết định sản phẩm trước khi dùng email identity làm nền cho thanh toán. Đây là bất nhất hiện hữu, chưa sửa. |
 
 Lưu ý thực thi: local client có thể bị sửa hoặc chạy offline. Backend phải là authority cho reservation account-wide và group quota; desktop chỉ áp dụng entitlement mới sau khi kết nối lại. Quá hạn/hạ gói không xóa dữ liệu; giữ các profile/member vượt hạn mức ở trạng thái khóa đến khi người dùng giảm số lượng.
@@ -192,16 +192,16 @@ Nghiên cứu nên làm sau demo: phỏng vấn 5–8 người dùng hiện hữ
 | ----------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | 0. Yêu cầu sản phẩm     | Đã chốt Plus/Max, giá, USDC, gas, gia hạn, đổi ví, offline, group owner, downgrade                   | Không cần hỏi lại các lựa chọn đã xác nhận                                 |
 | 1. Wallet identity      | Implemented: one-time nonce, unique binding, wallet change requires two signatures                   | Browser connection and signed wallet bind still need Fuji verification     |
-| 2. Fuji contract        | Implemented, locally tested, and deployed on Fuji; transaction is Explorer-final                     | Independent security review remains                                        |
+| 2. Fuji contract        | Implemented and locally tested; hosted deployment uses KivunoPlansSponsored                          | Independent security review remains                                        |
 | 3. Billing verifier     | Implemented PaymentIntent, receipt/event verifier and idempotent ledger                              | Fuji pending/revert/wrong-chain, RPC outage and live intent reconciliation |
 | 4. Entitlement + quotas | Implemented account entitlement, group owner quotas, desktop profile reservations and lock selection | Fuji end-to-end and manual downgrade/device-sync checks                    |
 | 5. UI/wallet flow       | Implemented Plus/Max selection, wallet binding, exact amount/recipient and payment confirmation      | Manual responsive, keyboard and screen-reader review                       |
 | 6. Security review      | Solidity, authorization, key storage, API, event processing, UX                                      | Independent reviewer; address all findings and record remaining risk       |
-| 7. Fuji demo            | Contract deployment verified on Fuji                                                                 | Verify purchase receipt, treasury transfer, entitlement and quota together |
+| 7. Fuji demo            | See current sponsored contract deployment                                                            | Verify purchase receipt, treasury transfer, entitlement and quota together |
 | 8. Handoff              | Setup, architecture, limitations, video script, rubric evidence                                      | Reproducible setup; label inherited vs new work; do not submit externally  |
 | 9. Release              | Publish application source and reproducible demo instructions                                        | Record focused tests and the verified commit on main                       |
 
-Contract KivunoPlans đã triển khai trên Fuji tại `0xBA7321C1F3107b95Acec6C3490e3130aFaE7a220`. [Giao dịch tạo contract](https://build.avax.network/explorer/fuji/c-chain/tx/0x87d0e5b524d729fbe8e8bc67c57201d1729105e41a7cf0a02bb66400cb80bf1f) và giao dịch mua gói là hai bằng chứng riêng. Khi demo, dùng transaction hash do trang thanh toán trả về để đối chiếu chuyển USDC tới treasury và gói đã cấp.
+Current hosted deployment: [KivunoPlansSponsored](KIVUNO-SPONSORED-BILLING.md). Contract deployment and purchase settlement are separate evidence. Khi demo, dùng transaction hash do trang thanh toán trả về để đối chiếu chuyển USDC tới treasury và gói đã cấp.
 
 ## Kịch bản demo 2–3 phút (sau khi hệ thống thật chạy)
 

@@ -13,8 +13,8 @@ import {
 const FUJI_CHAIN_ID = 43113;
 const FUJI_EXPLORER_URL = 'https://build.avax.network/explorer/fuji/c-chain';
 const USDC_ADDRESS = getAddress('0x5425890298aed601595a70AB815c96711a31Bc65');
-const TREASURY_ADDRESS = getAddress('0x2b5A65B5C404b48Ba775d3A9ea7ee9EAF2BC2805');
-const EXPECTED_DEPLOYER = getAddress('0x2b5A65B5C404b48Ba775d3A9ea7ee9EAF2BC2805');
+const TREASURY_ADDRESS = getAddress('0xC23262Fc154975427e8C3b4a7415C138a0A89Ce5');
+const EXPECTED_DEPLOYER = getAddress('0xC23262Fc154975427e8C3b4a7415C138a0A89Ce5');
 const GAS_RESERVE = parseEther('0.01');
 const DEPLOYMENT_ATTEMPT_KEY = 'kivuno.fuji.deployment-attempt.v1';
 

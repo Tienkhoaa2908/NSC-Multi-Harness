@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng trong web
 
-Tham khảo cách tổ chức hướng dẫn của [NoSleepClub Support Desk](https://github.com/Tienkhoaa2908/NSC-helpdesk---MLAI-hackathon-2026), đặc biệt [JudgeGuide](https://github.com/dakiemdarktharr/nosleepclub-support-desk/blob/main/src/components/judge-guide.tsx), [cấu hình bước](https://github.com/dakiemdarktharr/nosleepclub-support-desk/blob/main/src/domain/judge-guide.ts) và [tài liệu onboarding](https://github.com/dakiemdarktharr/nosleepclub-support-desk/blob/main/docs/JUDGE-ONBOARDING.md).
+Tham khảo cách tổ chức hướng dẫn của [NoSleepClub Support Desk](https://github.com/Tienkhoaa2908/NSC-helpdesk---MLAI-hackathon-2026), đặc biệt [JudgeGuide](https://github.com/Tienkhoaa2908/NSC-helpdesk---MLAI-hackathon-2026/blob/main/src/components/judge-guide.tsx), [cấu hình bước](https://github.com/Tienkhoaa2908/NSC-helpdesk---MLAI-hackathon-2026/blob/main/src/domain/judge-guide.ts) và [tài liệu onboarding](https://github.com/Tienkhoaa2908/NSC-helpdesk---MLAI-hackathon-2026/blob/main/docs/JUDGE-ONBOARDING.md).
 
 Áp dụng các pattern: popup tổng quan cuộn bên trong, minh họa SVG, footer cố định với nút Đã hiểu, tour trỏ đúng điều khiển đang hiển thị, bỏ qua và xem lại. Nội dung, minh họa và màu được viết riêng cho RELAY + MESH.
 

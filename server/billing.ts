@@ -19,7 +19,7 @@ import { registerSponsoredBilling, sponsoredMode } from './sponsored-billing.ts'
 export const FUJI_CHAIN_ID = 43113;
 export const FUJI_RPC_URL = 'https://api.avax-test.network/ext/bc/C/rpc';
 export const FUJI_USDC_ADDRESS = '0x5425890298aed601595a70AB815c96711a31Bc65';
-export const DEFAULT_TREASURY_ADDRESS = '0x2b5A65B5C404b48Ba775d3A9ea7ee9EAF2BC2805';
+export const DEFAULT_TREASURY_ADDRESS = '0xC23262Fc154975427e8C3b4a7415C138a0A89Ce5';
 const PLAN_PRICE = { plus: 2_000_000n, max: 6_000_000n } as const;
 const PLAN_ID = { plus: 1, max: 2 } as const;
 const billingAddress = z.string().regex(/^0x[0-9a-fA-F]{40}$/);

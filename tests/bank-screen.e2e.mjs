@@ -43,7 +43,7 @@ try {
   const walletAddress = page.locator('.billing-wallet-address');
   await expect(walletAddress).toHaveText(/^0x[0-9a-f]{40}$/i);
   const buyerAddress = await walletAddress.textContent();
-  assert.notEqual(buyerAddress.toLowerCase(), '0x2b5a65b5c404b48ba775d3a9ea7ee9eaf2bc2805');
+  assert.notEqual(buyerAddress.toLowerCase(), '0xc23262fc154975427e8c3b4a7415c138a0a89ce5');
 
   const bankResponse = (action) =>
     page.waitForResponse(

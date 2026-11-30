@@ -39,7 +39,7 @@ try {
   const address = wallet.locator('code');
   await expect(address).toHaveText(/^0x[0-9A-Fa-f]{40}$/, { timeout });
   const buyer = await address.textContent();
-  assert.notEqual(buyer.toLowerCase(), '0x2b5a65b5c404b48ba775d3a9ea7ee9eaf2bc2805');
+  assert.notEqual(buyer.toLowerCase(), '0xc23262fc154975427e8c3b4a7415c138a0a89ce5');
   console.log('Signed up and provisioned a buyer wallet separate from the treasury.');
   await page.reload();
   await expect(address).toHaveText(buyer, { timeout });
@@ -53,7 +53,7 @@ try {
   await page.getByRole('button', { name: 'Tiếp tục với 2 test USDC' }).click();
   const review = page.getByRole('region', { name: 'Kiểm tra yêu cầu thanh toán' });
   await expect(review).toContainText(buyer, { timeout });
-  await expect(review).toContainText('0x2b5A65B5C404b48Ba775d3A9ea7ee9EAF2BC2805');
+  await expect(review).toContainText('0xC23262Fc154975427e8C3b4a7415C138a0A89Ce5');
   console.log('Plus confirmation showed the buyer, treasury, Fuji network and 2 test USDC.');
   await review.getByRole('button', { name: 'Thanh toán 2 test USDC' }).click();
   await expect(page.getByRole('alert')).toContainText(/Ví cần ít nhất 2 test USDC/, { timeout });

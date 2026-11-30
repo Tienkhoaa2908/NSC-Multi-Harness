@@ -16,7 +16,7 @@ When a team builds software with several AI assistants, requests get passed betw
 [![React](https://img.shields.io/badge/UI-React-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Solidity](https://img.shields.io/badge/Contracts-Solidity-363636?logo=solidity&logoColor=white)](contracts/)
-[![Avalanche Fuji](https://img.shields.io/badge/Chain-Avalanche%20Fuji-E84142?logo=avalanche&logoColor=white)](https://testnet.snowtrace.io/address/0xC3b323443C6964404880b04F949636f742671474)
+[![Avalanche Fuji](https://img.shields.io/badge/Chain-Avalanche%20Fuji-E84142?logo=avalanche&logoColor=white)](https://testnet.snowtrace.io/address/0xb519Bdbd2CE3f5f773be9cE3A0Daa4EfCf86dE7B)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-555)](docs/DESKTOP.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -98,12 +98,12 @@ The contest demo charges nothing. Plus and Max show prices of **2 USDC** and **6
 
 | Component                | Fuji address                                                                                                                    |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| **KivunoPlansSponsored** | [`0xC3b323443C6964404880b04F949636f742671474`](https://testnet.snowtrace.io/address/0xC3b323443C6964404880b04F949636f742671474) |
+| **KivunoPlansSponsored** | [`0xb519Bdbd2CE3f5f773be9cE3A0Daa4EfCf86dE7B`](https://testnet.snowtrace.io/address/0xb519Bdbd2CE3f5f773be9cE3A0Daa4EfCf86dE7B) |
 | **Circle test USDC**     | [`0x5425890298aed601595a70AB815c96711a31Bc65`](https://testnet.snowtrace.io/address/0x5425890298aed601595a70AB815c96711a31Bc65) |
-| **Project gas wallet**   | [`0xDcAdCD82de8dadB9d086c579553112bB8B293d78`](https://testnet.snowtrace.io/address/0xDcAdCD82de8dadB9d086c579553112bB8B293d78) |
-| **Owner wallet**         | [`0x2b5A65B5C404b48Ba775d3A9ea7ee9EAF2BC2805`](https://testnet.snowtrace.io/address/0x2b5A65B5C404b48Ba775d3A9ea7ee9EAF2BC2805) |
+| **Project gas wallet**   | [`0x0b50C053c7903231867b2849192E8E18f66163E4`](https://testnet.snowtrace.io/address/0x0b50C053c7903231867b2849192E8E18f66163E4) |
+| **Owner wallet**         | [`0xC23262Fc154975427e8C3b4a7415C138a0A89Ce5`](https://testnet.snowtrace.io/address/0xC23262Fc154975427e8C3b4a7415C138a0A89Ce5) |
 
-[Contract source](contracts/KivunoPlansSponsored.sol) · [ABI and bytecode](shared/kivuno-plans-sponsored-artifact.json) · [Sourcify verification](https://repo.sourcify.dev/43113/0xC3b323443C6964404880b04F949636f742671474) · [Architecture and configuration](docs/KIVUNO-SPONSORED-BILLING.md)
+[Contract source](contracts/KivunoPlansSponsored.sol) · [ABI and bytecode](shared/kivuno-plans-sponsored-artifact.json) · [Architecture and configuration](docs/KIVUNO-SPONSORED-BILLING.md)
 
 ## Architecture
 
@@ -200,6 +200,10 @@ Mình tích hợp Claude để Claude có thể tham gia dự án Kivuno như m�
 - **Kết nối nhà cung cấp.** Sửa đăng nhập Antigravity và bước xác nhận tài khoản thiết bị, khôi phục đăng nhập Gemini, và cho phép dùng chung một kết nối Antigravity giữa các tài khoản Kivuno.
 - **Cổng web.** Hiện tài khoản đã đăng nhập trên thanh điều hướng và tách đăng nhập web khỏi ghép nối desktop.
 - **Hồ sơ dự thi.** Viết hồ sơ Team1 Vietnam UniHack 2026 và phần giới thiệu dự án.
+
+## Thanh toán trên Fuji
+
+Hợp đồng `KivunoPlansSponsored` đang dùng: [`0xb519Bdbd2CE3f5f773be9cE3A0Daa4EfCf86dE7B`](https://testnet.snowtrace.io/address/0xb519Bdbd2CE3f5f773be9cE3A0Daa4EfCf86dE7B). Ví dự án trả gas là `0x0b50C053c7903231867b2849192E8E18f66163E4`; treasury là `0xC23262Fc154975427e8C3b4a7415C138a0A89Ce5`. Mỗi giao dịch mua gói chuyển 0 USDC và ghi hạn dùng trên chain.
 
 ## Chạy trên máy
 

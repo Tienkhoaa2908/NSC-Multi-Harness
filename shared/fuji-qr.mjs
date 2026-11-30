@@ -1,6 +1,6 @@
 import { sha256, toUtf8Bytes } from 'ethers';
 
-export const ISSUER = '0x2b5A65B5C404b48Ba775d3A9ea7ee9EAF2BC2805';
+export const ISSUER = '0xC23262Fc154975427e8C3b4a7415C138a0A89Ce5';
 export const CHAIN = 43113;
 export const RPC = 'https://api.avax-test.network/ext/bc/C/rpc';
 export const SCHEMA = 'kivuno.qr.simulated-grant.v1';
