@@ -411,6 +411,11 @@ export default async function handler(
       return;
     }
     forgetCloudRunner();
+    // Log only the error class and message: no request data, headers or secrets.
+    console.error(
+      'Cloud gateway request failed:',
+      error instanceof Error ? `${error.name}: ${error.message}` : 'unknown error',
+    );
     if (response.headersSent) {
       response.end();
       return;
